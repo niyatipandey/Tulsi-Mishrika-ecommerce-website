@@ -1,4 +1,4 @@
-# Tulsi Mishrika E-Commerce Platform
+# Madhur वन E-Commerce Platform
 
 A complete, production-ready e-commerce website for traditional Indian Mishri (crystal sugar) products. Built with React, TypeScript, Tailwind CSS, and Supabase.
 

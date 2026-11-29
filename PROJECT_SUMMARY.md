@@ -1,8 +1,8 @@
-# Tulsi Mishrika E-Commerce - Project Summary
+# Madhur वन E-Commerce - Project Summary
 
 ## 🎯 Project Overview
 
-**Tulsi Mishrika** is a production-ready e-commerce website for a traditional Indian Mishri (crystal sugar) brand. Built with modern web technologies, the application features OTP authentication, real-time cart synchronization, order management, and a pixel-perfect responsive design.
+**Madhur वन** is a production-ready e-commerce website for a traditional Indian Mishri (crystal sugar) brand. Built with modern web technologies, the application features OTP authentication, real-time cart synchronization, order management, and a pixel-perfect responsive design.
 
 **Status**: ✅ **100% Complete** - Ready for production deployment
 
@@ -609,6 +609,6 @@ Time to launch! 🚀
 
 ---
 
-**Built with ❤️ for Tulsi Mishrika**
+**Built with ❤️ for Madhur वन**
 
 *Traditional values, modern technology.*

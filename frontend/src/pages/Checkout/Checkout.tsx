@@ -1,17 +1,40 @@
+
 import { useState, useEffect, useRef } from 'react';
 import { useNavigate } from 'react-router-dom';
 import { Container, Section } from '@/components/layout';
 import { Button, Card, Input } from '@/components/common';
 import { useCartStore } from '@/store/cartStore';
 import { useAuthStore } from '@/store/authStore';
-import { createOrder, type ShippingAddress } from '@/lib/orders';
+import { supabase } from '@/lib/supabase';
+import type { ShippingAddress } from '@/lib/orders';
+
+interface RazorpayCheckoutResponse {
+  razorpay_payment_id: string;
+  razorpay_order_id: string;
+  razorpay_signature: string;
+}
+
+const loadRazorpay = (): Promise<boolean> =>
+  new Promise((resolve) => {
+    if ((window as any).Razorpay) {
+      resolve(true);
+      return;
+    }
+
+    const script = document.createElement('script');
+    script.src = 'https://checkout.razorpay.com/v1/checkout.js';
+    script.onload = () => resolve(true);
+    script.onerror = () => resolve(false);
+    document.body.appendChild(script);
+  });
 
 export default function Checkout() {
   const navigate = useNavigate();
   const { user } = useAuthStore();
   const { items, getTotalItems, getTotalPrice, clearCart } = useCartStore();
-  
+
   const [loading, setLoading] = useState(false);
+
   const [formData, setFormData] = useState<ShippingAddress>({
     full_name: '',
     phone: '',
@@ -21,18 +44,19 @@ export default function Checkout() {
     state: '',
     pincode: '',
   });
-  const [errors, setErrors] = useState<Partial<Record<keyof ShippingAddress, string>>>({});
-  const firstErrorRef = useRef<HTMLDivElement>(null);
-  const [paymentMethod, setPaymentMethod] = useState<'cod'>('cod');
 
-  // Redirect if cart is empty
+  const [errors, setErrors] = useState<
+    Partial<Record<keyof ShippingAddress, string>>
+  >({});
+
+  const firstErrorRef = useRef<HTMLDivElement>(null);
+
   useEffect(() => {
     if (items.length === 0) {
       navigate('/cart');
     }
   }, [items.length, navigate]);
 
-  // Redirect if not logged in
   useEffect(() => {
     if (!user) {
       navigate('/login', { state: { from: '/checkout' } });
@@ -48,14 +72,16 @@ export default function Checkout() {
   };
 
   const subtotal = getTotalPrice();
-  const shippingThreshold = 500;
-  const shippingCost = subtotal >= shippingThreshold ? 0 : 50;
+  const shippingCost = subtotal >= 500 ? 0 : 50;
   const total = subtotal + shippingCost;
 
-  const handleInputChange = (e: React.ChangeEvent<HTMLInputElement | HTMLTextAreaElement>) => {
+  const handleInputChange = (
+    e: React.ChangeEvent<HTMLInputElement | HTMLTextAreaElement>
+  ) => {
     const { name, value } = e.target;
+
     setFormData((prev) => ({ ...prev, [name]: value }));
-    // Clear error for this field
+
     if (errors[name as keyof ShippingAddress]) {
       setErrors((prev) => ({ ...prev, [name]: '' }));
     }
@@ -111,9 +137,9 @@ export default function Checkout() {
   const handlePlaceOrder = async (e: React.FormEvent) => {
     e.preventDefault();
 
-    if (!validateForm()) {
-      return;
-    }
+    if (loading) return;
+
+    if (!validateForm()) return;
 
     if (!user) {
       navigate('/login', { state: { from: '/checkout' } });
@@ -123,48 +149,159 @@ export default function Checkout() {
     setLoading(true);
 
     try {
-      // Prepare order items
-      const orderItems = items.map((item) => ({
-        product_id: item.product_id,
-        quantity: item.quantity,
-        price: item.product.price,
-      }));
+      const { data: sessionData, error: sessionError } =
+        await supabase.auth.getSession();
 
-      // Create order
-      const result = await createOrder({
-        user_id: user.id,
-        items: orderItems,
-        shipping_address: formData,
-        payment_method: paymentMethod,
-        subtotal,
-        shipping_cost: shippingCost,
-        total,
+      if (sessionError || !sessionData.session?.access_token) {
+        throw new Error('Your login session has expired. Please log in again.');
+      }
+
+      const accessToken = sessionData.session.access_token;
+
+      const razorpayLoaded = await loadRazorpay();
+
+      if (!razorpayLoaded) {
+        throw new Error('Unable to load the payment service. Please try again.');
+      }
+
+      const createResponse = await fetch('/api/razorpay/create-order', {
+        method: 'POST',
+        headers: {
+          'Content-Type': 'application/json',
+          Authorization: `Bearer ${accessToken}`,
+        },
+        body: JSON.stringify({
+          items: items.map((item) => ({
+            product_id: item.product_id,
+            quantity: item.quantity,
+          })),
+          shipping_address: formData,
+        }),
       });
 
-      if (result.success && result.order_id) {
-        // Clear cart from store (already cleared in DB by createOrder)
-        await clearCart();
+      const createResult = await createResponse.json();
 
-// Navigate to order confirmation
-        navigate(`/order-confirmation/${result.order_id}`, { replace: true });
-      } else {
-        alert(`Failed to place order: ${result.error}`);
+      if (!createResponse.ok || !createResult.success) {
+        throw new Error(
+          createResult.error || 'Unable to start payment. Please try again.'
+        );
       }
+
+      const RazorpayConstructor = (window as any).Razorpay;
+
+      const options = {
+        key: createResult.key_id,
+        amount: createResult.amount,
+        currency: createResult.currency,
+        name: 'Tulsi Mishrika',
+        description: 'Order payment',
+        order_id: createResult.order_id,
+
+        prefill: {
+          name: formData.full_name,
+          contact: formData.phone,
+          email: user.email || '',
+        },
+
+        notes: {
+          payment_session_id: createResult.session_id,
+        },
+
+        theme: {
+          color: '#A67C52',
+        },
+
+        handler: async (paymentResponse: RazorpayCheckoutResponse) => {
+          try {
+            const verifyResponse = await fetch(
+              '/api/razorpay/verify-payment',
+              {
+                method: 'POST',
+                headers: {
+                  'Content-Type': 'application/json',
+                  Authorization: `Bearer ${accessToken}`,
+                },
+                body: JSON.stringify({
+                  session_id: createResult.session_id,
+                  razorpay_order_id: paymentResponse.razorpay_order_id,
+                  razorpay_payment_id: paymentResponse.razorpay_payment_id,
+                  razorpay_signature: paymentResponse.razorpay_signature,
+                }),
+              }
+            );
+
+            const verifyResult = await verifyResponse.json();
+
+            if (
+              !verifyResponse.ok ||
+              !verifyResult.success ||
+              !verifyResult.order_id
+            ) {
+              throw new Error(
+                verifyResult.error ||
+                  'Payment verification is pending. Please contact support if money was deducted.'
+              );
+            }
+
+            await clearCart();
+
+            navigate(
+              `/order-confirmation/${verifyResult.order_id}`,
+              { replace: true }
+            );
+          } catch (error) {
+            console.error('Payment verification error:', error);
+
+            alert(
+              error instanceof Error
+                ? error.message
+                : 'Payment verification failed. Please contact support if money was deducted.'
+            );
+
+            setLoading(false);
+          }
+        },
+
+        modal: {
+          ondismiss: () => {
+            setLoading(false);
+          },
+        },
+      };
+
+      const razorpay = new RazorpayConstructor(options);
+
+      razorpay.on('payment.failed', (response: any) => {
+        console.error('Razorpay payment failed:', response.error);
+
+        alert(
+          response.error?.description ||
+            'Payment failed. You can try again.'
+        );
+
+        setLoading(false);
+      });
+
+      razorpay.open();
     } catch (error) {
-      console.error('Error placing order:', error);
-      alert('An error occurred while placing your order. Please try again.');
-    } finally {
+      console.error('Error starting payment:', error);
+
+      alert(
+        error instanceof Error
+          ? error.message
+          : 'Unable to start payment. Please try again.'
+      );
+
       setLoading(false);
     }
   };
 
   if (items.length === 0) {
-    return null; // Will redirect via useEffect
+    return null;
   }
 
   return (
     <>
-      {/* Header */}
       <Section background="cream-light">
         <Container>
           <div className="py-8">
@@ -178,21 +315,20 @@ export default function Checkout() {
         </Container>
       </Section>
 
-      {/* Checkout Content */}
       <Section background="white">
         <Container>
           <form onSubmit={handlePlaceOrder} noValidate>
             <div className="grid grid-cols-1 lg:grid-cols-3 gap-8">
-              {/* Left Column - Forms */}
               <div className="lg:col-span-2 space-y-8">
-                {/* Shipping Address */}
                 <Card className="p-6">
                   <h2 className="text-2xl font-semibold text-brown-dark mb-6">
                     Shipping Address
                   </h2>
 
-                  <div className="space-y-4 scroll-mt-42" ref={firstErrorRef}>
-                    {/* Full Name */}
+                  <div
+                    className="space-y-4 scroll-mt-42"
+                    ref={firstErrorRef}
+                  >
                     <Input
                       label="Full Name"
                       name="full_name"
@@ -203,7 +339,6 @@ export default function Checkout() {
                       placeholder="Enter your full name"
                     />
 
-                    {/* Phone */}
                     <Input
                       label="Phone Number"
                       name="phone"
@@ -215,32 +350,37 @@ export default function Checkout() {
                       placeholder="10-digit mobile number"
                     />
 
-                    {/* Address Line 1 */}
                     <div>
                       <label className="block text-sm font-medium text-brown-dark mb-1">
                         Address Line 1 <span className="text-red-600">*</span>
                       </label>
+
                       <textarea
                         name="address_line1"
                         value={formData.address_line1}
                         onChange={handleInputChange}
                         rows={2}
                         className={`w-full px-4 py-2 border rounded-lg focus:outline-none focus:ring-2 focus:ring-gold focus:border-transparent ${
-                          errors.address_line1 ? 'border-red-500' : 'border-brown-light/30'
+                          errors.address_line1
+                            ? 'border-red-500'
+                            : 'border-brown-light/30'
                         }`}
                         placeholder="House no., Building name, Street"
                         required
                       />
+
                       {errors.address_line1 && (
-                        <p className="mt-1 text-sm text-red-600">{errors.address_line1}</p>
+                        <p className="mt-1 text-sm text-red-600">
+                          {errors.address_line1}
+                        </p>
                       )}
                     </div>
 
-                    {/* Address Line 2 */}
                     <div>
                       <label className="block text-sm font-medium text-brown-dark mb-1">
                         Address Line 2 (Optional)
                       </label>
+
                       <textarea
                         name="address_line2"
                         value={formData.address_line2}
@@ -251,7 +391,6 @@ export default function Checkout() {
                       />
                     </div>
 
-                    {/* City, State, Pincode */}
                     <div className="grid grid-cols-1 md:grid-cols-3 gap-4">
                       <Input
                         label="City"
@@ -286,52 +425,44 @@ export default function Checkout() {
                   </div>
                 </Card>
 
-                {/* Payment Method */}
                 <Card className="p-6">
-                  <h2 className="text-2xl font-semibold text-brown-dark mb-6">
+                  <h2 className="text-2xl font-semibold text-brown-dark mb-4">
                     Payment Method
                   </h2>
 
-                  <div className="space-y-3">
-                    
-                    {/* Cash on Delivery */}
-                    <label className={`flex items-center p-4 border-2 rounded-lg cursor-pointer transition-colors ${
-                      paymentMethod === 'cod'
-                        ? 'border-gold bg-gold/5'
-                        : 'border-brown-light/30 hover:border-gold/50'
-                    }`}>
-                      <input
-                        type="radio"
-                        name="payment_method"
-                        value="cod"
-                        checked={paymentMethod === 'cod'}
-                        onChange={(e) => setPaymentMethod(e.target.value as 'cod')}
-                        className="mr-3"
+                  <div className="flex items-center gap-4 p-4 border-2 border-gold bg-gold/5 rounded-lg">
+                    <svg
+                      className="w-8 h-8 text-gold flex-shrink-0"
+                      fill="none"
+                      stroke="currentColor"
+                      viewBox="0 0 24 24"
+                    >
+                      <path
+                        strokeLinecap="round"
+                        strokeLinejoin="round"
+                        strokeWidth={1.8}
+                        d="M3 10h18M7 15h2m4 0h2M5 6h14a2 2 0 012 2v8a2 2 0 01-2 2H5a2 2 0 01-2-2V8a2 2 0 012-2z"
                       />
-                      <div className="flex-1">
-                        <div className="font-semibold text-brown-dark">Cash on Delivery</div>
-                        <div className="text-sm text-brown-medium">
-                          Pay with cash when your order arrives
-                        </div>
-                      </div>
-                      <svg className="w-6 h-6 text-gold" fill="none" stroke="currentColor" viewBox="0 0 24 24">
-                        <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M17 9V7a2 2 0 00-2-2H5a2 2 0 00-2 2v6a2 2 0 002 2h2m2 4h10a2 2 0 002-2v-6a2 2 0 00-2-2H9a2 2 0 00-2 2v6a2 2 0 002 2zm7-5a2 2 0 11-4 0 2 2 0 014 0z" />
-                      </svg>
-                    </label>
-                  </div>
+                    </svg>
 
-                  
+                    <div>
+                      <div className="font-semibold text-brown-dark">
+                        Online Payment
+                      </div>
+                      <div className="text-sm text-brown-medium">
+                        Pay securely using the payment options available at checkout.
+                      </div>
+                    </div>
+                  </div>
                 </Card>
               </div>
 
-              {/* Right Column - Order Summary */}
               <div className="lg:col-span-1">
                 <Card className="p-6 sticky top-4">
                   <h2 className="text-xl font-semibold text-brown-dark mb-4">
                     Order Summary
                   </h2>
 
-                  {/* Items */}
                   <div className="space-y-3 mb-4 pb-4 border-b border-brown-light/20">
                     {items.map((item) => (
                       <div key={item.id} className="flex items-center gap-3">
@@ -344,12 +475,23 @@ export default function Checkout() {
                             />
                           ) : (
                             <div className="w-full h-full flex items-center justify-center text-brown-light">
-                              <svg className="w-6 h-6" fill="none" stroke="currentColor" viewBox="0 0 24 24">
-                                <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={1.5} d="M4 16l4.586-4.586a2 2 0 012.828 0L16 16m-2-2l1.586-1.586a2 2 0 012.828 0L20 14m-6-6h.01M6 20h12a2 2 0 002-2V6a2 2 0 00-2-2H6a2 2 0 00-2 2v12a2 2 0 002 2z" />
+                              <svg
+                                className="w-6 h-6"
+                                fill="none"
+                                stroke="currentColor"
+                                viewBox="0 0 24 24"
+                              >
+                                <path
+                                  strokeLinecap="round"
+                                  strokeLinejoin="round"
+                                  strokeWidth={1.5}
+                                  d="M4 16l4.586-4.586a2 2 0 012.828 0L16 16m-2-2l1.586-1.586a2 2 0 012.828 0L20 14m-6-6h.01M6 20h12a2 2 0 002-2V6a2 2 0 00-2-2H6a2 2 0 00-2 2v12a2 2 0 00-2-2z"
+                                />
                               </svg>
                             </div>
                           )}
                         </div>
+
                         <div className="flex-1 min-w-0">
                           <div className="text-sm font-medium text-brown-dark truncate">
                             {item.product.name}
@@ -358,6 +500,7 @@ export default function Checkout() {
                             Qty: {item.quantity} × {formatPrice(item.product.price)}
                           </div>
                         </div>
+
                         <div className="text-sm font-semibold text-brown-dark">
                           {formatPrice(item.product.price * item.quantity)}
                         </div>
@@ -365,27 +508,37 @@ export default function Checkout() {
                     ))}
                   </div>
 
-                  {/* Pricing */}
                   <div className="space-y-2 mb-4 pb-4 border-b border-brown-light/20">
                     <div className="flex justify-between text-brown-medium">
                       <span>Subtotal ({getTotalItems()} items)</span>
                       <span>{formatPrice(subtotal)}</span>
                     </div>
+
                     <div className="flex justify-between text-brown-medium">
                       <span>Shipping</span>
-                      <span className={shippingCost === 0 ? 'text-green-600 font-semibold' : ''}>
-                        {shippingCost === 0 ? 'FREE' : formatPrice(shippingCost)}
+                      <span
+                        className={
+                          shippingCost === 0
+                            ? 'text-green-600 font-semibold'
+                            : ''
+                        }
+                      >
+                        {shippingCost === 0
+                          ? 'FREE'
+                          : formatPrice(shippingCost)}
                       </span>
                     </div>
                   </div>
 
-                  {/* Total */}
                   <div className="flex justify-between items-baseline mb-6">
-                    <span className="text-lg font-semibold text-brown-dark">Total</span>
-                    <span className="text-2xl font-bold text-brown-dark">{formatPrice(total)}</span>
+                    <span className="text-lg font-semibold text-brown-dark">
+                      Total
+                    </span>
+                    <span className="text-2xl font-bold text-brown-dark">
+                      {formatPrice(total)}
+                    </span>
                   </div>
 
-                  {/* Place Order Button */}
                   <Button
                     type="submit"
                     variant="primary"
@@ -394,16 +547,23 @@ export default function Checkout() {
                     disabled={loading}
                     loading={loading}
                   >
-                    {loading ? 'Processing...' : 'Place Order'}
+                    {loading ? 'Processing...' : 'Pay Now'}
                   </Button>
 
-                  {/* Security Badge */}
                   <div className="mt-4 pt-4 border-t border-brown-light/20">
                     <div className="flex items-center gap-2 text-sm text-brown-medium">
-                      <svg className="w-5 h-5 text-green-600 flex-shrink-0" fill="currentColor" viewBox="0 0 20 20">
-                        <path fillRule="evenodd" d="M2.166 4.999A11.954 11.954 0 0010 1.944 11.954 11.954 0 0017.834 5c.11.65.166 1.32.166 2.001 0 5.225-3.34 9.67-8 11.317C5.34 16.67 2 12.225 2 7c0-.682.057-1.35.166-2.001zm11.541 3.708a1 1 0 00-1.414-1.414L9 10.586 7.707 9.293a1 1 0 00-1.414 1.414l2 2a1 1 0 001.414 0l4-4z" clipRule="evenodd" />
+                      <svg
+                        className="w-5 h-5 text-green-600 flex-shrink-0"
+                        fill="currentColor"
+                        viewBox="0 0 20 20"
+                      >
+                        <path
+                          fillRule="evenodd"
+                          d="M2.166 4.999A11.954 11.954 0 0010 1.944 11.954 11.954 0 0117.834 5c.11.65.166 1.32.166 2.001 0 5.225-3.34 9.67-8 11.317C5.34 16.67 2 12.225 2 7c0-.682.057-1.35.166-2.001zm11.541 3.708a1 1 0 00-1.414-1.414L9 10.586 7.707 9.293a1 1 0 00-1.414 1.414l2 2a1 1 0 001.414 0l4-4z"
+                          clipRule="evenodd"
+                        />
                       </svg>
-                      <span>Secure checkout</span>
+                      <span>Secure online checkout</span>
                     </div>
                   </div>
                 </Card>

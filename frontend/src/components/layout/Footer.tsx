@@ -13,7 +13,7 @@ export default function Footer() {
           {/* Brand Column */}
           <div>
             <h3 className="text-2xl font-hindi font-bold mb-4">
-              MADHU वन
+              Madhur वन
             </h3>
             <p className="text-gray-300 text-sm mb-4">
               Pure Sweetness of Tradition
@@ -214,7 +214,7 @@ export default function Footer() {
         <div className="border-t border-gray-700 pt-8">
           <div className="flex flex-col md:flex-row justify-between items-center space-y-4 md:space-y-0">
             <p className="text-sm text-gray-400 text-center md:text-left">
-              &copy; {currentYear} MADHU वन. All rights reserved.
+              &copy; {currentYear} Madhur वन. All rights reserved.
             </p>
             <div className="flex flex-wrap justify-center gap-4 text-sm text-gray-400">
               <Link to="/privacy" className="hover:text-white transition-colors">

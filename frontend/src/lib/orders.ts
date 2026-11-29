@@ -97,11 +97,21 @@ export async function createOrder(
 }
 
 
+
 /**
- * Get order details by ID
+ * Get order details by ID for the logged-in user
  */
 export async function getOrderById(orderId: string) {
   try {
+    const {
+      data: { user },
+      error: authError,
+    } = await supabase.auth.getUser();
+
+    if (authError || !user) {
+      throw new Error('Please log in to view this order.');
+    }
+
     const { data: order, error } = await supabase
       .from('orders')
       .select(`
@@ -112,21 +122,31 @@ export async function getOrderById(orderId: string) {
         )
       `)
       .eq('id', orderId)
-      .single();
+      .eq('user_id', user.id)
+      .maybeSingle();
 
     if (error) {
       throw error;
     }
 
+    if (!order) {
+      throw new Error('Order not found.');
+    }
+
     return { order, error: null };
   } catch (error) {
     console.error('Error fetching order:', error);
-    return { 
-      order: null, 
-      error: error instanceof Error ? error.message : 'Failed to fetch order' 
+
+    return {
+      order: null,
+      error:
+        error instanceof Error
+          ? error.message
+          : 'Failed to fetch order',
     };
   }
 }
+
 
 /**
  * Get all orders for a user

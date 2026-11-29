@@ -1,5 +1,5 @@
 -- ============================================================
--- TULSI MISHRIKA E-COMMERCE - COMPLETE DATABASE SETUP
+-- Madhur वन E-COMMERCE - COMPLETE DATABASE SETUP
 -- ============================================================
 -- Copy this ENTIRE file and run it in Supabase SQL Editor
 -- This creates all tables, policies, and seeds initial data

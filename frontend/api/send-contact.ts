@@ -41,7 +41,7 @@ const resend = new Resend(apiKey);
 
     const { data, error } = await resend.emails.send({
       from: 'Tulsi Mishrika <onboarding@resend.dev>',
-      to: ['support.madhuvan@gmail.com'],
+      to: ['support.Madhurrvan@gmail.com'],
       replyTo: email,
       subject: `Website Contact: ${subject}`,
       text: `

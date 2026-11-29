@@ -1,5 +1,4 @@
-# Quick Start Guide - Tulsi Mishrika
-
+# Quick Start Guide - Madhur वन
 **Get your e-commerce site running in 5 minutes!**
 
 ---

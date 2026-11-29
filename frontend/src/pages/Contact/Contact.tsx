@@ -242,7 +242,7 @@ if (!response.ok) {
                     <h3 className="font-semibold text-brown-dark mb-2">Email Us</h3>
                     <p className="text-sm text-brown-medium mt-1">
                       <a href="mailto:support@tulsimishrika.com" className="hover:text-gold transition-colors">
-                        support.madhuvan@gmail.com
+                        support.Madhurrvan@gmail.com
                       </a>
                     </p>
                   </div>
