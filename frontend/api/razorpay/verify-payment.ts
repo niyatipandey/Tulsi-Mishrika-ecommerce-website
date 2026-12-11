@@ -85,14 +85,22 @@ export default async function handler(req: any, res: any) {
     }
 
     if (
-      paymentSession.status !== 'created' &&
-      paymentSession.status !== 'paid'
-    ) {
-      return res.status(400).json({
-        error: 'This payment session cannot be verified.',
-      });
-    }
+        paymentSession.status !== 'created' &&
+        paymentSession.status !== 'paid'
+        ) {
+        return res.status(400).json({
+            error: 'This payment session cannot be verified.',
+        });
+        }
 
+        if (
+        paymentSession.status === 'paid' &&
+        paymentSession.razorpay_payment_id !== razorpay_payment_id
+        ) {
+        return res.status(409).json({
+            error: 'This session has already been completed with another payment.',
+        });
+        }
     // Do not reject a genuinely captured payment just because
     // the original 30-minute session time has passed.
     // The database finalization function checks the session status.
