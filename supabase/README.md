@@ -1,6 +1,6 @@
 # Supabase Database Configuration
 
-This folder contains the database schema and configuration for the Madhur वन e-commerce application.
+This folder contains the database schema and configuration for the Madhu वन e-commerce application.
 
 ## 📁 Files
 

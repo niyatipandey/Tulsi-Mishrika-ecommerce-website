@@ -154,7 +154,7 @@ export default function Settings() {
                 Store name
               </label>
               <p className="mt-1 font-semibold text-[#20352B]">
-                Madhur वन              </p>
+                Madhu वन              </p>
             </div>
 
             <div>

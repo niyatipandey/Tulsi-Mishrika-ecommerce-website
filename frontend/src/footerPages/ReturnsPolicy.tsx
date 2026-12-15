@@ -7,7 +7,7 @@ export default function ReturnsPolicy() {
       <section>
         <h2>1. Scope</h2>
         <p>
-          This policy applies to all orders placed with Madhur वन          ("we", "us"). By placing an order, you agree to this policy.
+          This policy applies to all orders placed with Madhu वन          ("we", "us"). By placing an order, you agree to this policy.
         </p>
       </section>
 
@@ -163,7 +163,7 @@ export default function ReturnsPolicy() {
       <section>
         <h2>11. Contact</h2>
         <div className="legal-page__contact">
-          <p><strong>Business name:</strong> Madhur वन</p>
+          <p><strong>Business name:</strong> Madhu वन</p>
           <p><strong>Email:</strong> [Your Support Email]</p>
           <p><strong>Phone:</strong> [Your Business Phone]</p>
           <p><strong>Address:</strong> [Your Business Address]</p>

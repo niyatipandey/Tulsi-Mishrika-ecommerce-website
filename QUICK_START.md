@@ -1,4 +1,4 @@
-# Quick Start Guide - Madhur वन
+# Quick Start Guide - Madhu वन
 **Get your e-commerce site running in 5 minutes!**
 
 ---

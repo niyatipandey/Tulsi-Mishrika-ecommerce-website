@@ -87,7 +87,7 @@ export default function Login() {
 
             <p className="mb-8 text-center text-gray-600">
               {isSignUp
-                ? 'Create an account to track your Madhur वन orders.'
+                ? 'Create an account to track your Madhu वन orders.'
                 : 'Log in to view your account and orders.'}
             </p>
 

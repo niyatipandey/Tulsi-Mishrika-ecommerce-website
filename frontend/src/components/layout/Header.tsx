@@ -59,7 +59,7 @@ export default function Header() {
           <Link to="/" className="flex items-center space-x-2">
             <div className="text-center">
               <h1 className="text-2xl md:text-3xl font-hindi font-bold text-[#292D08] leading-tight">
-                Madhur वन
+                Madhu वन
               </h1>
               <p className="text-xs text-brand-brown-600 tracking-wide">
                 मिश्री की शुद्ध पहचान
