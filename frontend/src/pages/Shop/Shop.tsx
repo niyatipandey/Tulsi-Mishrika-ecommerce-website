@@ -33,8 +33,7 @@ export default function Shop() {
               Our Products
             </h1>
             <p className="text-lg text-brown-medium max-w-2xl mx-auto">
-              Discover our premium collection of traditional Indian crystal sugar (Mishri).
-              Handcrafted with love, naturally pure, and full of authentic flavor.
+              Discover our collection of traditional Dhaga Mishri, inspired by the timeless flavours and heritage of Mathura. A celebration of simplicity, tradition and authentic Indian sweetness.
             </p>
           </div>
         </Container>
