@@ -6,6 +6,7 @@ import { ProductCard } from '@/components/product';
 import { useFeaturedProducts } from '@/hooks/useProducts';
 
 const heroImage = '/dauji_mandir.jpeg';
+const mainImage = '/main-page.jpeg'
 
 /* ---------- small helpers ---------- */
 
@@ -129,13 +130,15 @@ export default function Home() {
             </div>
 
             {/* Right image */}
-            <div className="order-1 lg:order-2 flex justify-center lg:justify-end">
-              <img
-                src={heroImage}
-                alt="Madhu वन Kunja Mishri"
-                className="relative w-full max-w-md lg:max-w-xl drop-shadow-2xl animate-float"
-              />
-            </div>
+            <div className="order-1 lg:order-2 flex justify-center lg:justify-end overflow-visible">
+            <img
+              src={mainImage}
+              alt="Madhu वन Kunja Mishri"
+              className="relative w-full max-w-lg lg:max-w-2xl scale-110 object-contain drop-shadow-2xl
+              [mask-image:linear-gradient(to_right,transparent,black_12%,black_85%,transparent)]
+              [-webkit-mask-image:linear-gradient(to_right,transparent,black_12%,black_85%,transparent)]"
+            />
+          </div>
           </div>
         </Container>
       </section>
