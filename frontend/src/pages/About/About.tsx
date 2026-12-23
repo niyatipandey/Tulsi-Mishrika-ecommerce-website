@@ -67,17 +67,13 @@ export default function About() {
                 </span>
               </div>
               <h2 className="text-4xl font-serif font-bold text-brown-dark mb-6">
-                Bringing Back the Goodness of Tradition
+                Keeping the Sweetness of Tradition Alive
               </h2>
               <p className="text-lg text-brown-medium leading-relaxed mb-6">
-                At Madhu वन, our mission is simple yet profound: to revive and preserve 
-                the centuries-old tradition of making pure, natural crystal sugar while making 
-                it accessible to modern households.
+                At MADHU वन, our mission is to celebrate and preserve the traditional sweetness of India through Dhaga Mishri. Inspired by the rich cultural heritage of Mathura and Baldev, we aim to bring a cherished part of Indian food culture closer to modern homes.
               </p>
               <p className="text-lg text-brown-medium leading-relaxed">
-                We believe that in our rush towards convenience, we've lost touch with the 
-                wisdom of our ancestors. Our Mishri brings back that connection—one sweet 
-                crystal at a time.
+                We believe traditions are more than just practices from the past; they are a connection to our roots, our memories and our generations. Through MADHU वन, we wish to keep this connection alive by sharing the beauty of traditional sweetness with the world.
               </p>
             </div>
           </div>
