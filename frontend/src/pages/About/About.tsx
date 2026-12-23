@@ -106,12 +106,10 @@ export default function About() {
                 </div>
                 <div className="flex-1">
                   <h3 className="text-xl font-semibold text-brown-dark mb-2">
-                    Handcrafted with Care
+                    Inspired by Tradition
                   </h3>
                   <p className="text-brown-medium leading-relaxed">
-                    Every batch is carefully monitored and crafted by skilled artisans who 
-                    understand the delicate art of Mishri making. No machines, no shortcuts—just 
-                    pure craftsmanship.
+                    Our brand draws inspiration from the rich cultural heritage of Mathura and Baldev, bringing the beauty of traditional Indian sweetness into the present.
                   </p>
                 </div>
               </div>
@@ -123,12 +121,10 @@ export default function About() {
                 </div>
                 <div className="flex-1">
                   <h3 className="text-xl font-semibold text-brown-dark mb-2">
-                    Health Benefits You Can Trust
+                    Celebrating Traditional Dhaga Mishri
                   </h3>
                   <p className="text-brown-medium leading-relaxed">
-                    Unlike refined white sugar, our Mishri retains natural minerals and has a 
-                    lower glycemic index. It's known to aid digestion, soothe throats, and boost 
-                    energy naturally.
+                    We bring you Dhaga Mishri, a traditional crystallised sugar known for its distinctive crystal formation and familiar sweetness, cherished in Indian households for generations.
                   </p>
                 </div>
               </div>
@@ -140,12 +136,10 @@ export default function About() {
                 </div>
                 <div className="flex-1">
                   <h3 className="text-xl font-semibold text-brown-dark mb-2">
-                    Infused with Tulsi (Holy Basil)
+                    Rooted in Mathura's Heritage
                   </h3>
                   <p className="text-brown-medium leading-relaxed">
-                    Our signature Mishri is infused with Tulsi, a sacred herb known for its 
-                    medicinal properties. This unique combination amplifies the health benefits 
-                    while adding a subtle, pleasant aroma.
+                    Our identity is deeply inspired by the cultural and spiritual heritage of Mathura. Every element of MADHU वन reflects our respect for the traditions and stories of this special land.
                   </p>
                 </div>
               </div>
@@ -157,11 +151,49 @@ export default function About() {
                 </div>
                 <div className="flex-1">
                   <h3 className="text-xl font-semibold text-brown-dark mb-2">
-                    Direct from Source to You
+                    Quality with Care
                   </h3>
                   <p className="text-brown-medium leading-relaxed">
-                    We work directly with sugarcane farmers and deliver straight to your doorstep. 
-                    No middlemen means fresher product and fairer prices for everyone.
+                    We believe that every product deserves attention and care. From product selection to presentation, we value quality and thoughtful details at every step.
+                  </p>
+                </div>
+              </div>
+              <div className="flex gap-4 items-start">
+                <div className="flex-shrink-0 w-12 h-12 bg-gold/10 rounded-full flex items-center justify-center">
+                  <span className="text-xl font-bold text-gold">4</span>
+                </div>
+                <div className="flex-1">
+                  <h3 className="text-xl font-semibold text-brown-dark mb-2">
+                    A Tradition for Every Generation
+                  </h3>
+                  <p className="text-brown-medium leading-relaxed">
+                    We aim to bring traditional Indian flavours closer to modern homes, encouraging younger generations to discover and appreciate the sweetness of our cultural heritage.
+                  </p>
+                </div>
+              </div>
+              <div className="flex gap-4 items-start">
+                <div className="flex-shrink-0 w-12 h-12 bg-gold/10 rounded-full flex items-center justify-center">
+                  <span className="text-xl font-bold text-gold">4</span>
+                </div>
+                <div className="flex-1">
+                  <h3 className="text-xl font-semibold text-brown-dark mb-2">
+                    Honest and Thoughtful Approach
+                  </h3>
+                  <p className="text-brown-medium leading-relaxed">
+                    We believe in keeping things simple, communicating clearly and building customer relationships through honesty, transparency and trust.
+                  </p>
+                </div>
+              </div>
+              <div className="flex gap-4 items-start">
+                <div className="flex-shrink-0 w-12 h-12 bg-gold/10 rounded-full flex items-center justify-center">
+                  <span className="text-xl font-bold text-gold">4</span>
+                </div>
+                <div className="flex-1">
+                  <h3 className="text-xl font-semibold text-brown-dark mb-2">
+                    More Than a Brand, A Heritage Connection
+                  </h3>
+                  <p className="text-brown-medium leading-relaxed">
+                    MADHU वन is our way of celebrating the traditions we cherish and sharing a part of Mathura's cultural identity with people who appreciate authentic Indian heritage.
                   </p>
                 </div>
               </div>
