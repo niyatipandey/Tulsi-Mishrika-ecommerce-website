@@ -5,7 +5,7 @@ import { Button, LoadingSpinner, ErrorRetry } from '@/components/common';
 import { ProductCard } from '@/components/product';
 import { useFeaturedProducts } from '@/hooks/useProducts';
 
-const heroImage = '/hero-image.png';
+const heroImage = '/dauji_mandir.jpeg';
 
 /* ---------- small helpers ---------- */
 
