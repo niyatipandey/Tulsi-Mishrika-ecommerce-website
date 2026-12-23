@@ -13,17 +13,20 @@ export default function About() {
               About Madhu वन            </h1>
             <p className="text-xl text-brown-medium leading-relaxed">
 
-A Taste of Tradition, A Legacy of Sweetness.
+              A Taste of Tradition, A Legacy of Sweetness.
 
-Some traditions are meant to be cherished, preserved and passed on.
+              Some traditions are meant to be cherished, preserved and passed on.
+              <br>
 
-MADHU वन is a brand inspired by the rich cultural heritage of Mathura, a place where traditions, devotion and timeless Indian craftsmanship hold a special place.
+              MADHU वन is a brand inspired by the rich cultural heritage of Mathura, a place where traditions, devotion and timeless Indian craftsmanship hold a special place.
+              </br>
 
-Our journey is rooted in a simple thought: to bring the traditional sweetness of Dhaga Mishri closer to today's generation while keeping its cultural essence alive.
+              Our journey is rooted in a simple thought: to bring the traditional sweetness of Dhaga Mishri closer to today's generation while keeping its cultural essence alive.
 
-We believe that food is more than just taste. It carries memories, connects generations and tells stories of where we come from.
+              We believe that food is more than just taste. It carries memories, connects generations and tells stories of where we come from.
+              <br> At MADHU वन, every detail reflects our appreciation for tradition, simplicity and authenticity. </br>
 
-At MADHU वन, every detail reflects our appreciation for tradition, simplicity and authenticity.
+              
             </p>
           </div>
         </Container>
