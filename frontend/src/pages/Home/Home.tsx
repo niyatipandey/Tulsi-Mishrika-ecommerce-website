@@ -74,7 +74,6 @@ const trustItems = [
   { icon: 'heart', title: 'Rich in Minerals', note: 'Good for Health' },
   { icon: 'drop', title: 'Lower Glycemic Index', note: 'A Better Choice' },
   { icon: 'shield', title: 'Premium Quality', note: 'Pure & Authentic' },
-  { icon: 'sprout', title: 'Made with Tulsi', note: 'For a Healthier You' },
 ];
 
 const specialtyItems = [

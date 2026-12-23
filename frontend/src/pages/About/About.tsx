@@ -12,8 +12,18 @@ export default function About() {
             <h1 className="text-5xl md:text-6xl font-serif font-bold text-brown-dark mb-6">
               About Madhu वन            </h1>
             <p className="text-xl text-brown-medium leading-relaxed">
-              Preserving the ancient art of making pure crystal sugar, one batch at a time. 
-              We believe in tradition, purity, and the healing power of nature.
+
+A Taste of Tradition, A Legacy of Sweetness.
+
+Some traditions are meant to be cherished, preserved and passed on.
+
+MADHU वन is a brand inspired by the rich cultural heritage of Mathura, a place where traditions, devotion and timeless Indian craftsmanship hold a special place.
+
+Our journey is rooted in a simple thought: to bring the traditional sweetness of Dhaga Mishri closer to today's generation while keeping its cultural essence alive.
+
+We believe that food is more than just taste. It carries memories, connects generations and tells stories of where we come from.
+
+At MADHU वन, every detail reflects our appreciation for tradition, simplicity and authenticity.
             </p>
           </div>
         </Container>
@@ -55,64 +65,6 @@ export default function About() {
                 crystal at a time.
               </p>
             </div>
-          </div>
-        </Container>
-      </Section>
-
-      {/* Values Section */}
-      <Section background="cream-light" className="py-16">
-        <Container>
-          <div className="text-center mb-12">
-            <h2 className="text-4xl font-serif font-bold text-brown-dark mb-4">
-              Our Core Values
-            </h2>
-            <p className="text-lg text-brown-medium max-w-2xl mx-auto">
-              Everything we do is guided by these fundamental principles
-            </p>
-          </div>
-
-          <div className="grid grid-cols-1 md:grid-cols-3 gap-8">
-            {/* Value 1 - Purity */}
-            <Card className="p-8 text-center hover:shadow-xl transition-shadow">
-              <div className="w-16 h-16 bg-gold/10 rounded-full flex items-center justify-center mx-auto mb-6">
-                <svg className="w-8 h-8 text-gold" fill="none" stroke="currentColor" viewBox="0 0 24 24">
-                  <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M9 12l2 2 4-4m6 2a9 9 0 11-18 0 9 9 0 0118 0z" />
-                </svg>
-              </div>
-              <h3 className="text-2xl font-semibold text-brown-dark mb-4">Purity First</h3>
-              <p className="text-brown-medium leading-relaxed">
-                We use only natural sugarcane juice, with no additives, preservatives, or 
-                artificial ingredients. What you get is 100% pure Mishri.
-              </p>
-            </Card>
-
-            {/* Value 2 - Tradition */}
-            <Card className="p-8 text-center hover:shadow-xl transition-shadow">
-              <div className="w-16 h-16 bg-gold/10 rounded-full flex items-center justify-center mx-auto mb-6">
-                <svg className="w-8 h-8 text-gold" fill="none" stroke="currentColor" viewBox="0 0 24 24">
-                  <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M12 8v4l3 3m6-3a9 9 0 11-18 0 9 9 0 0118 0z" />
-                </svg>
-              </div>
-              <h3 className="text-2xl font-semibold text-brown-dark mb-4">Time-Honored Methods</h3>
-              <p className="text-brown-medium leading-relaxed">
-                We follow traditional crystallization methods passed down through generations, 
-                ensuring authentic taste and quality.
-              </p>
-            </Card>
-
-            {/* Value 3 - Sustainability */}
-            <Card className="p-8 text-center hover:shadow-xl transition-shadow">
-              <div className="w-16 h-16 bg-gold/10 rounded-full flex items-center justify-center mx-auto mb-6">
-                <svg className="w-8 h-8 text-gold" fill="none" stroke="currentColor" viewBox="0 0 24 24">
-                  <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M3.055 11H5a2 2 0 012 2v1a2 2 0 002 2 2 2 0 012 2v2.945M8 3.935V5.5A2.5 2.5 0 0010.5 8h.5a2 2 0 012 2 2 2 0 104 0 2 2 0 012-2h1.064M15 20.488V18a2 2 0 012-2h3.064M21 12a9 9 0 11-18 0 9 9 0 0118 0z" />
-                </svg>
-              </div>
-              <h3 className="text-2xl font-semibold text-brown-dark mb-4">Sustainable Practices</h3>
-              <p className="text-brown-medium leading-relaxed">
-                We source our sugarcane from sustainable farms and use eco-friendly packaging 
-                to minimize our environmental impact.
-              </p>
-            </Card>
           </div>
         </Container>
       </Section>
@@ -199,57 +151,6 @@ export default function About() {
                 </div>
               </div>
             </div>
-          </div>
-        </Container>
-      </Section>
-
-      {/* Team Section (Optional - can be customized) */}
-      <Section background="cream-light" className="py-16">
-        <Container>
-          <div className="text-center mb-12">
-            <h2 className="text-4xl font-serif font-bold text-brown-dark mb-4">
-              Meet Our Team
-            </h2>
-            <p className="text-lg text-brown-medium max-w-2xl mx-auto">
-              The passionate people behind Madhu वन            </p>
-          </div>
-
-          <div className="grid grid-cols-1 md:grid-cols-3 gap-8 max-w-4xl mx-auto">
-            {/* Team Member 1 */}
-            <Card className="p-6 text-center">
-              <div className="w-24 h-24 bg-gold/20 rounded-full flex items-center justify-center mx-auto mb-4">
-                <span className="text-3xl font-bold text-gold">RK</span>
-              </div>
-              <h3 className="text-xl font-semibold text-brown-dark mb-1">Raj Kumar</h3>
-              <p className="text-sm text-gold mb-3">Founder & Master Artisan</p>
-              <p className="text-sm text-brown-medium">
-                40+ years of experience in traditional Mishri making
-              </p>
-            </Card>
-
-            {/* Team Member 2 */}
-            <Card className="p-6 text-center">
-              <div className="w-24 h-24 bg-gold/20 rounded-full flex items-center justify-center mx-auto mb-4">
-                <span className="text-3xl font-bold text-gold">PS</span>
-              </div>
-              <h3 className="text-xl font-semibold text-brown-dark mb-1">Priya Sharma</h3>
-              <p className="text-sm text-gold mb-3">Quality Control Head</p>
-              <p className="text-sm text-brown-medium">
-                Ensures every batch meets our high standards
-              </p>
-            </Card>
-
-            {/* Team Member 3 */}
-            <Card className="p-6 text-center">
-              <div className="w-24 h-24 bg-gold/20 rounded-full flex items-center justify-center mx-auto mb-4">
-                <span className="text-3xl font-bold text-gold">AV</span>
-              </div>
-              <h3 className="text-xl font-semibold text-brown-dark mb-1">Amit Verma</h3>
-              <p className="text-sm text-gold mb-3">Operations Manager</p>
-              <p className="text-sm text-brown-medium">
-                Manages sourcing and timely delivery nationwide
-              </p>
-            </Card>
           </div>
         </Container>
       </Section>

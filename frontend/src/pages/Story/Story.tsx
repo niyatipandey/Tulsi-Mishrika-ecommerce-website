@@ -214,7 +214,7 @@ export default function Story() {
               wisdom of generations. We don't just make sugar—we preserve a legacy."
             </blockquote>
             <p className="text-lg text-brown-medium">
-              — Raj Kumar, Founder
+              — Tulsiram Pandey, Founder
             </p>
           </div>
         </Container>
