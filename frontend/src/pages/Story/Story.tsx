@@ -11,14 +11,13 @@ export default function Story() {
           <div className="max-w-3xl mx-auto text-center">
             <div className="inline-block mb-4">
               <span className="text-gold font-semibold text-sm tracking-wide uppercase">
-                Our Journey
+                OUR HERITAGE
               </span>
             </div>
             <h1 className="text-5xl md:text-6xl font-serif font-bold text-brown-dark mb-6">
-              The Story of Madhu वन            </h1>
+              The Essence of MADHU वन            </h1>
             <p className="text-xl text-brown-medium leading-relaxed">
-              A tale of tradition, passion, and the unwavering belief that the old ways 
-              still hold the sweetest secrets.
+              A reflection of our roots, the traditions we cherish, the values we believe in and the promise we carry forward.
             </p>
           </div>
         </Container>
