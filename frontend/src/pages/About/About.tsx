@@ -160,7 +160,7 @@ export default function About() {
               </div>
               <div className="flex gap-4 items-start">
                 <div className="flex-shrink-0 w-12 h-12 bg-gold/10 rounded-full flex items-center justify-center">
-                  <span className="text-xl font-bold text-gold">4</span>
+                  <span className="text-xl font-bold text-gold">5</span>
                 </div>
                 <div className="flex-1">
                   <h3 className="text-xl font-semibold text-brown-dark mb-2">
@@ -173,7 +173,7 @@ export default function About() {
               </div>
               <div className="flex gap-4 items-start">
                 <div className="flex-shrink-0 w-12 h-12 bg-gold/10 rounded-full flex items-center justify-center">
-                  <span className="text-xl font-bold text-gold">4</span>
+                  <span className="text-xl font-bold text-gold">6</span>
                 </div>
                 <div className="flex-1">
                   <h3 className="text-xl font-semibold text-brown-dark mb-2">
@@ -186,7 +186,7 @@ export default function About() {
               </div>
               <div className="flex gap-4 items-start">
                 <div className="flex-shrink-0 w-12 h-12 bg-gold/10 rounded-full flex items-center justify-center">
-                  <span className="text-xl font-bold text-gold">4</span>
+                  <span className="text-xl font-bold text-gold">7</span>
                 </div>
                 <div className="flex-1">
                   <h3 className="text-xl font-semibold text-brown-dark mb-2">
