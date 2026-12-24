@@ -6,7 +6,8 @@ import { ProductCard } from '@/components/product';
 import { useFeaturedProducts } from '@/hooks/useProducts';
 
 const heroImage = '/dauji_mandir.jpeg';
-const mainImage = '/main-page.jpeg'
+const mainImage = '/main-page.jpeg';
+const dhagaMishri = '/dhaga-mishri.jpeg'
 
 /* ---------- small helpers ---------- */
 
@@ -118,7 +119,9 @@ export default function Home() {
                 of Tradition
               </h2>
               <p className="text-brown-medium text-lg leading-relaxed max-w-md mb-8">
-                Handcrafted Kunja Mishri, made with the goodness of nature and the blessings of Tulsi.
+                Traditional Dhaga Mishri, handcrafted with care and authentic sweetness.
+                <br />
+                Shop Now and bring home the taste of tradition!
               </p>
 
               <Link to="/shop" className="inline-block">
@@ -169,8 +172,8 @@ export default function Home() {
             <div className="relative">
               <div className="aspect-[4/3] overflow-hidden rounded-tl-[4rem] rounded-br-[4rem] rounded-tr-lg rounded-bl-lg shadow-xl bg-gold/10 flex items-center justify-center">
                 <img
-                  src={heroImage}
-                  alt="Kunja Mishri"
+                  src={dhagaMishri}
+                  alt="Dhaga Mishri"
                   className="w-full h-full object-contain p-6"
                 />
               </div>
