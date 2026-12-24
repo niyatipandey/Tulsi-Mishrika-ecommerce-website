@@ -207,7 +207,7 @@ export default function ProductDetail() {
             <div className="bg-cream-light rounded-lg p-6 mb-6 space-y-3">
               <div className="flex items-center justify-between">
                 <span className="text-brown-medium font-medium">Weight:</span>
-                <span className="text-brown-dark font-semibold">1 Kg</span>
+                <span className="text-brown-dark font-semibold">{product.weight}</span>
               </div>
               {product.stock_quantity !== null && (
                 <div className="flex items-center justify-between">
