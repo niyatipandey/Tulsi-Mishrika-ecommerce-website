@@ -170,7 +170,7 @@ export default function Home() {
           <div className="grid grid-cols-1 lg:grid-cols-2 gap-10 items-center">
             {/* Image with the signature rounded top-left / bottom-right corners */}
             <div className="relative">
-              <div className="aspect-[4/3] overflow-hidden rounded-tl-[4rem] rounded-br-[4rem] rounded-tr-lg rounded-bl-lg shadow-xl bg-gold/10 flex items-center justify-center">
+              <div className="overflow-hidden rounded-tl-[4rem] rounded-br-[4rem] rounded-tr-lg rounded-bl-lg shadow-xl bg-gold/10 flex items-center justify-center">
                 <img
                   src={dhagaMishri}
                   alt="Dhaga Mishri"
@@ -184,12 +184,13 @@ export default function Home() {
               <p className="text-sm tracking-[0.25em] text-gold font-semibold">OUR SPECIALITY</p>
               <OrnamentDivider className="my-3" />
 
-              <h2 className="text-4xl md:text-5xl font-serif font-bold text-brown-dark">Kunja Mishri</h2>
+              <h2 className="text-4xl md:text-5xl font-serif font-bold text-brown-dark">Dhaga Mishri</h2>
               <p className="text-xl font-serif text-brown-medium mt-1 mb-5">Crystal Brown Sugar</p>
 
               <p className="text-brown-medium leading-relaxed max-w-md mb-6">
-                A rare and traditional form of mishri, crafted in a beautiful cup shape (Kunja), known for
-                its pure taste, natural sweetness and numerous health benefits.
+                Traditional Dhaga Mishri, handcrafted with care and authentic sweetness.
+                <br />
+                Shop Now and bring home the taste of tradition!
               </p>
 
               <Link to="/shop" className="inline-block">
