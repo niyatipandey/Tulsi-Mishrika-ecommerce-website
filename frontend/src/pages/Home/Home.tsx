@@ -170,11 +170,11 @@ export default function Home() {
           <div className="grid grid-cols-1 lg:grid-cols-2 gap-10 items-center">
             {/* Image with the signature rounded top-left / bottom-right corners */}
             <div className="relative">
-              <div className="overflow-hidden rounded-tl-[4rem] rounded-br-[4rem] rounded-tr-lg rounded-bl-lg shadow-xl bg-gold/10 flex items-center justify-center">
+              <div className="aspect-[4/3] overflow-hidden rounded-tl-[4rem] rounded-br-[4rem] rounded-tr-lg rounded-bl-lg shadow-xl bg-gold/10 flex items-center justify-center">
                 <img
                   src={dhagaMishri}
                   alt="Dhaga Mishri"
-                  className="w-full h-full object-contain p-6"
+                  className="w-full h-full object-contain p-4 md:p-6"
                 />
               </div>
             </div>
