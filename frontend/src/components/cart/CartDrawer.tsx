@@ -113,7 +113,7 @@ export function CartDrawer() {
           {items.length === 0 ? (
             <div className="py-16 text-center">
               <p className="font-heading text-lg text-[#292D08] mb-2">Your cart is empty</p>
-              <p className="text-sm text-brand-brown-600 mb-6">Add Kunj Mishri or Baal Mishri to get started.</p>
+              <p className="text-sm text-brand-brown-600 mb-6">Add Dhaga Mishri or Dhagaa Dhaga Mishri to get started.</p>
               <Button
                 variant="primary"
                 onClick={() => {

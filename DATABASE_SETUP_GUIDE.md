@@ -239,10 +239,10 @@ Click **RUN** (or press Ctrl+Enter)
 INSERT INTO products (name, slug, description, long_description, price, stock, active, image_url)
 VALUES 
 (
-    'Kunj Mishri',
-    'kunj-mishri',
-    'Handcrafted Kunja Mishri, made with the goodness of nature and the blessings of Tulsi.',
-    'A rare and traditional form of mishri, crafted in a beautiful cup shape (Kunja), known for its pure taste, natural sweetness and numerous health benefits. Made using traditional methods passed down through generations, each piece is carefully crystallized with Tulsi leaves to enhance its medicinal properties. Perfect for religious offerings, traditional ceremonies, or simply enjoying as a healthy sweetener.
+    'Dhaga Mishri',
+    'Dhaga-mishri',
+    'Handcrafted Dhagaa Mishri, made with the goodness of nature and the blessings of Tulsi.',
+    'A rare and traditional form of mishri, crafted in a beautiful cup shape (Dhagaa), known for its pure taste, natural sweetness and numerous health benefits. Made using traditional methods passed down through generations, each piece is carefully crystallized with Tulsi leaves to enhance its medicinal properties. Perfect for religious offerings, traditional ceremonies, or simply enjoying as a healthy sweetener.
 
 Benefits:
 • 100% Natural with no chemical additives
@@ -252,17 +252,17 @@ Benefits:
 • Aids digestion and soothes throat
 • Traditional Ayurvedic sweetener
 
-Each Kunj Mishri piece is handcrafted by skilled artisans using time-honored techniques, ensuring authentic quality and purity.',
+Each Dhaga Mishri piece is handcrafted by skilled artisans using time-honored techniques, ensuring authentic quality and purity.',
     299.00,
     100,
     true,
-    '/assets/kunj-mishri.jpg'
+    '/assets/Dhaga-mishri.jpg'
 ),
 (
-    'Baal Mishri',
-    'baal-mishri',
-    'Premium Baal Mishri - Pure, natural rock sugar crystals with Tulsi goodness.',
-    'Traditional Baal Mishri (rock sugar) is known for its cooling properties and numerous health benefits. Our premium quality Baal Mishri is made with pure sugarcane juice and infused with Tulsi (Holy Basil) essence. Used in Ayurvedic preparations, it helps soothe throat irritation, aids digestion, and provides instant energy. Each crystal is naturally formed without any chemical processing, ensuring you receive the purest form of sweetness that our ancestors enjoyed.
+    'Kunja-Dhaga Mishri',
+    'Kunja-Dhaga-mishri',
+    'Premium Kunja-Dhaga Mishri - Pure, natural rock sugar crystals with Tulsi goodness.',
+    'Traditional Kunja-Dhaga Mishri (rock sugar) is known for its cooling properties and numerous health benefits. Our premium quality Kunja-Dhaga Mishri is made with pure sugarcane juice and infused with Tulsi (Holy Basil) essence. Used in Ayurvedic preparations, it helps soothe throat irritation, aids digestion, and provides instant energy. Each crystal is naturally formed without any chemical processing, ensuring you receive the purest form of sweetness that our ancestors enjoyed.
 
 Benefits:
 • Cooling properties ideal for summer
@@ -273,11 +273,11 @@ Benefits:
 • No artificial processing or chemicals
 • Blessed with Tulsi essence for added health benefits
 
-Our Baal Mishri is sourced from the finest sugarcane and processed using traditional methods to preserve its natural goodness. It is perfect for making traditional drinks, adding to milk, or consuming directly for its health benefits.',
+Our Kunja-Dhaga Mishri is sourced from the finest sugarcane and processed using traditional methods to preserve its natural goodness. It is perfect for making traditional drinks, adding to milk, or consuming directly for its health benefits.',
     349.00,
     100,
     true,
-    '/assets/baal-mishri.jpg'
+    '/assets/Kunja-Dhaga-mishri.jpg'
 );
 ```
 
@@ -290,8 +290,8 @@ Click **RUN**
 1. Go to **Table Editor**
 2. Click on the **products** table
 3. You should see 2 products:
-   - Kunj Mishri (₹299)
-   - Baal Mishri (₹349)
+   - Dhaga Mishri (₹299)
+   - Kunja-Dhaga Mishri (₹349)
 
 ### Step 6: Test Your Application
 
@@ -385,7 +385,7 @@ npm run dev
 2. **Sets up RLS**: Row Level Security policies for data protection
 3. **Adds indexes**: For better query performance
 4. **Creates triggers**: Auto-update timestamps
-5. **Seeds 2 products**: Kunj Mishri and Baal Mishri
+5. **Seeds 2 products**: Dhaga Mishri and Kunja-Dhaga Mishri
 
 ---
 

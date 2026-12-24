@@ -67,7 +67,7 @@ All tables include:
 - ✅ Phone UI prepared (SMS requires Twilio config)
 
 ### 2. Product Management
-- ✅ Product catalog with 2 products (Kunj Mishri ₹299, Baal Mishri ₹349)
+- ✅ Product catalog with 2 products (Dhaga Mishri ₹299, Kunja-Dhaga Mishri ₹349)
 - ✅ Featured products section
 - ✅ Product detail pages with images
 - ✅ Real-time product data from Supabase

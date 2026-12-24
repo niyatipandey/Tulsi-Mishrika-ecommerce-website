@@ -53,8 +53,8 @@ Note: CLI method only applies schema. To add sample products, run `COMPLETE_SETU
 
 ### Sample Data
 
-- **Kunj Mishri** - ₹299
-- **Baal Mishri** - ₹349
+- **Dhaga Mishri** - ₹299
+- **Kunja-Dhaga Mishri** - ₹349
 
 ## 🔧 Customization
 

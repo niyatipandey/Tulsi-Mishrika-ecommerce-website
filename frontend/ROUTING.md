@@ -87,8 +87,8 @@ This ensures consistent header/footer across all pages while allowing page-speci
   - Product details
 
 **Examples:**
-- `/shop/kunj-mishri`
-- `/shop/baal-mishri`
+- `/shop/Dhaga-mishri`
+- `/shop/Kunja-Dhaga-mishri`
 
 #### Cart `/cart`
 **Component:** `src/pages/Cart/Cart.tsx`
@@ -268,7 +268,7 @@ import { useParams } from 'react-router-dom'
 function ProductDetail() {
   const { slug } = useParams()
   
-  // slug will be 'kunj-mishri' for /shop/kunj-mishri
+  // slug will be 'Dhaga-mishri' for /shop/Dhaga-mishri
   
   return <div>Product: {slug}</div>
 }

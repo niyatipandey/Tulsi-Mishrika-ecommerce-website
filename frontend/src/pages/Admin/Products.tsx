@@ -244,7 +244,7 @@ export default function Products() {
               required
               value={form.name}
               onChange={event => updateForm('name', event.target.value)}
-              placeholder="e.g. Kunj Mishri"
+              placeholder="e.g. Dhaga Mishri"
               className="w-full rounded-lg border border-gray-200 px-4 py-3 text-sm outline-none focus:border-[#20352B]"
             />
           </div>

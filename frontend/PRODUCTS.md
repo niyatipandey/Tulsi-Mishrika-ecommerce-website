@@ -84,7 +84,7 @@ function ProductPage() {
 ```
 
 **Parameters:**
-- `slug`: string - URL-friendly product identifier (e.g., "kunj-mishri")
+- `slug`: string - URL-friendly product identifier (e.g., "Dhaga-mishri")
 
 **Returns:**
 - `product`: Product | null - Single product or null if not found
@@ -303,8 +303,8 @@ export default function ProductDetail() {
 ```typescript
 interface Product {
   id: string;                    // UUID
-  name: string;                  // e.g., "Kunj Mishri"
-  slug: string;                  // e.g., "kunj-mishri"
+  name: string;                  // e.g., "Dhaga Mishri"
+  slug: string;                  // e.g., "Dhaga-mishri"
   description: string;           // Full product description
   price: number;                 // Current price (e.g., 299)
   original_price: number | null; // Original price for discount display
@@ -340,17 +340,17 @@ CREATE TABLE products (
 
 Two products are seeded by default:
 
-1. **Kunj Mishri**
+1. **Dhaga Mishri**
    - Price: ₹299
    - Original Price: ₹349
    - Weight: 500g
-   - Slug: `kunj-mishri`
+   - Slug: `Dhaga-mishri`
 
-2. **Baal Mishri**
+2. **Kunja-Dhaga Mishri**
    - Price: ₹349
    - Original Price: ₹399
    - Weight: 500g
-   - Slug: `baal-mishri`
+   - Slug: `Kunja-Dhaga-mishri`
 
 ## Formatting Utilities
 
@@ -394,8 +394,8 @@ const isLowStock = product.stock_quantity !== null && product.stock_quantity <= 
 Products use slug-based URLs for SEO:
 
 ```
-/shop/kunj-mishri
-/shop/baal-mishri
+/shop/Dhaga-mishri
+/shop/Kunja-Dhaga-mishri
 /shop/custom-product-name
 ```
 

@@ -85,7 +85,7 @@ npm run dev
 
 ### Shopping Flow
 1. Browse **Shop** page
-2. Click on a product (Kunj Mishri or Baal Mishri)
+2. Click on a product (Dhaga Mishri or Kunja-Dhaga Mishri)
 3. Click **Add to Cart**
 4. Cart badge shows count
 5. Click cart icon to view cart
