@@ -4,6 +4,8 @@ import { LoadingSpinner, ErrorRetry } from '@/components/common';
 import { ProductCard } from '@/components/product';
 import { useProducts } from '@/hooks/useProducts';
 
+const dhagaMishri = '/dhaga-mishri.jpeg';
+
 export default function Shop() {
   const { products, loading, error, refetch } = useProducts();
   const [sortBy, setSortBy] = useState<'newest' | 'price-low' | 'price-high' | 'name'>('newest');
