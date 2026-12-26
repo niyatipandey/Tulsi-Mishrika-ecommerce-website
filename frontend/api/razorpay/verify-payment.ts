@@ -2,6 +2,15 @@
 import { createClient } from '@supabase/supabase-js';
 import { createHmac, timingSafeEqual } from 'node:crypto';
 
+interface RazorpayPayment {
+  id: string;
+  order_id: string;
+  amount: number;
+  currency: string;
+  status: string;
+  captured: boolean;
+}
+
 export default async function handler(req: any, res: any) {
   if (req.method !== 'POST') {
     return res.status(405).json({ error: 'Method not allowed' });
@@ -134,7 +143,24 @@ export default async function handler(req: any, res: any) {
       }
     );
 
-    const payment = await paymentResponse.json();
+    const paymentData: unknown = await paymentResponse.json();
+
+    if (
+      typeof paymentData !== 'object' ||
+      paymentData === null ||
+      !('id' in paymentData) ||
+      !('order_id' in paymentData) ||
+      !('amount' in paymentData) ||
+      !('currency' in paymentData) ||
+      !('status' in paymentData) ||
+      !('captured' in paymentData)
+    ) {
+      return res.status(502).json({
+        error: 'Invalid payment response received from Razorpay.',
+      });
+    }
+
+    const payment = paymentData as RazorpayPayment;
 
     if (!paymentResponse.ok) {
       console.error('Razorpay payment lookup failed:', payment);

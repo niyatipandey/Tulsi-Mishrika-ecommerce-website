@@ -30,28 +30,41 @@ export default async function handler(req: any, res: any) {
     const authorization = req.headers.authorization;
 
     if (!authorization?.startsWith('Bearer ')) {
-      return res.status(401).json({ error: 'Please log in first.' });
+      return res.status(401).json({
+        error: 'Please log in first.',
+      });
     }
 
     const token = authorization.slice(7);
 
+    // Verify the customer's Supabase login.
     const { data: authData, error: authError } =
       await supabase.auth.getUser(token);
 
-      console.log('Auth check:', {
-  hasToken: Boolean(token),
-  authError: authError?.message,
-  userFound: Boolean(authData.user),
-});
-
     if (authError || !authData.user) {
-      return res.status(401).json({ error: 'Invalid login session.' });
+      console.error('Supabase authentication failed:', {
+        status: authError?.status,
+        message: authError?.message,
+        hasToken: Boolean(token),
+      });
+
+      return res.status(401).json({
+        error: 'Invalid login session.',
+      });
     }
+
+    console.log('Supabase authentication successful:', {
+      userFound: true,
+      userId: authData.user.id,
+    });
 
     const { items, shipping_address } = req.body || {};
 
+    // Validate cart items.
     if (!Array.isArray(items) || items.length === 0 || items.length > 50) {
-      return res.status(400).json({ error: 'Invalid cart items.' });
+      return res.status(400).json({
+        error: 'Invalid cart items.',
+      });
     }
 
     const quantities = new Map<string, number>();
@@ -60,12 +73,16 @@ export default async function handler(req: any, res: any) {
       if (
         !item ||
         typeof item.product_id !== 'string' ||
-        !/^[0-9a-f]{8}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{12}$/i.test(item.product_id) ||
+        !/^[0-9a-f]{8}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{12}$/i.test(
+          item.product_id
+        ) ||
         !Number.isInteger(item.quantity) ||
         item.quantity < 1 ||
         item.quantity > 100
       ) {
-        return res.status(400).json({ error: 'Invalid cart item.' });
+        return res.status(400).json({
+          error: 'Invalid cart item.',
+        });
       }
 
       const newQuantity =
@@ -87,6 +104,7 @@ export default async function handler(req: any, res: any) {
       })
     );
 
+    // Validate shipping address.
     const requiredAddressFields = [
       'full_name',
       'phone',
@@ -110,14 +128,18 @@ export default async function handler(req: any, res: any) {
     }
 
     if (!/^[6-9][0-9]{9}$/.test(shipping_address.phone)) {
-      return res.status(400).json({ error: 'Invalid phone number.' });
+      return res.status(400).json({
+        error: 'Invalid phone number.',
+      });
     }
 
     if (!/^[0-9]{6}$/.test(shipping_address.pincode)) {
-      return res.status(400).json({ error: 'Invalid pincode.' });
+      return res.status(400).json({
+        error: 'Invalid pincode.',
+      });
     }
 
-    // Reserve stock and create the payment session atomically.
+    // Reserve stock and create payment session atomically.
     const { data: reservation, error: reservationError } =
       await supabase.rpc('reserve_razorpay_stock', {
         p_user_id: authData.user.id,
@@ -147,7 +169,7 @@ export default async function handler(req: any, res: any) {
       throw new Error('Invalid payment amount.');
     }
 
-    // Create the Razorpay order.
+    // Create Razorpay order.
     const razorpayResponse = await fetch(
       'https://api.razorpay.com/v1/orders',
       {
@@ -155,7 +177,9 @@ export default async function handler(req: any, res: any) {
         headers: {
           Authorization:
             'Basic ' +
-            Buffer.from(`${razorpayKeyId}:${razorpaySecret}`).toString('base64'),
+            Buffer.from(
+              `${razorpayKeyId}:${razorpaySecret}`
+            ).toString('base64'),
           'Content-Type': 'application/json',
         },
         body: JSON.stringify({
@@ -170,9 +194,15 @@ export default async function handler(req: any, res: any) {
       }
     );
 
-    const razorpayOrder = await razorpayResponse.json();
+    const razorpayOrder: unknown = await razorpayResponse.json();
 
-    if (!razorpayResponse.ok || !razorpayOrder.id) {
+    if (
+      !razorpayResponse.ok ||
+      typeof razorpayOrder !== 'object' ||
+      razorpayOrder === null ||
+      !('id' in razorpayOrder) ||
+      typeof razorpayOrder.id !== 'string'
+    ) {
       console.error('Razorpay order creation failed:', razorpayOrder);
 
       await supabase.rpc('release_razorpay_stock', {
@@ -186,7 +216,7 @@ export default async function handler(req: any, res: any) {
       });
     }
 
-    // Attach the Razorpay order to the payment session.
+    // Attach Razorpay order to payment session.
     const { data: updatedSession, error: updateError } = await supabase
       .from('payment_sessions')
       .update({
