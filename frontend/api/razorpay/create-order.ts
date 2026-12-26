@@ -38,6 +38,12 @@ export default async function handler(req: any, res: any) {
     const { data: authData, error: authError } =
       await supabase.auth.getUser(token);
 
+      console.log('Auth check:', {
+  hasToken: Boolean(token),
+  authError: authError?.message,
+  userFound: Boolean(authData.user),
+});
+
     if (authError || !authData.user) {
       return res.status(401).json({ error: 'Invalid login session.' });
     }
