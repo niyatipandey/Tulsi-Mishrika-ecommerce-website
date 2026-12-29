@@ -30,6 +30,7 @@ import NotFound from '../pages/NotFound/NotFound'
 import ReturnsPolicy from '../footerPages/ReturnsPolicy'
 import PrivacyPolicy from '../footerPages/PrivacyPolicy'
 import TermsConditions from '../footerPages/TermsConditions'
+import ShippingPolicy from '../footerPages/ShippingPolicy'
 
 const router = createBrowserRouter([
   // Admin routes (shared admin sidebar)
@@ -84,6 +85,7 @@ const router = createBrowserRouter([
       { path: 'returns', element: <ReturnsPolicy /> },
       { path: 'privacy', element: <PrivacyPolicy /> },
       { path: 'terms', element: <TermsConditions /> },
+      { path: 'shipping', element: <ShippingPolicy /> },
       { path: '*', element: <NotFound /> },
     ],
   },
