@@ -1,3 +1,4 @@
+
 import { useState, useEffect } from 'react'
 import { Link, useNavigate } from 'react-router-dom'
 import { useAuthStore } from '../../store/authStore'
@@ -8,7 +9,7 @@ import "../layout/app.css";
 export default function Header() {
   const [mobileMenuOpen, setMobileMenuOpen] = useState(false)
   const navigate = useNavigate()
-  
+
   const { user, signOut } = useAuthStore()
   const isAuthenticated = !!user
   const openCartDrawer = useUIStore((state) => state.openCartDrawer)
@@ -21,9 +22,7 @@ export default function Header() {
     (total, item) => total + item.quantity,
     0
   )
-  console.log('HEADER CART COUNT:', itemCount, items)
 
-  // Initialize cart on mount
   useEffect(() => {
     if (!initialized) {
       initialize()
@@ -44,17 +43,20 @@ export default function Header() {
   }
 
   return (
-    <header className="bg-white border-b border-brand-brown-200 sticky top-0 z-40">
+    <header className="bg-white sticky top-0 z-40">
       {/* Top banner */}
       <div className="bg-brown-dark text-white py-2">
         <div className="container mx-auto px-4 text-center text-sm">
-          <span className="font-medium">Pure • Traditional • Healthy</span>
+          <span className="font-medium">
+            Pure • Traditional • Healthy
+          </span>
         </div>
       </div>
 
       {/* Main header */}
       <div className="container mx-auto px-4 py-4">
         <div className="flex items-center justify-between">
+
           {/* Logo */}
           <Link to="/" className="flex items-center space-x-2">
             <div className="text-center">
@@ -68,42 +70,28 @@ export default function Header() {
           </Link>
 
           {/* Desktop Navigation */}
-          <nav className="hidden md:flex h-20 items-center border-b border-stone-200 space-x-10">
-            <Link
-              to="/"
-              className = "nav-link text-brand-brown-700 hover:text-[#292D08] font-medium"
-            >
+          <nav className="hidden md:flex h-20 items-center space-x-10">
+            <Link to="/" className="nav-link text-brand-brown-700 hover:text-[#292D08] font-medium">
               Home
             </Link>
-            <Link
-              to="/about"
-              className="nav-link text-brand-brown-700 hover:text-[#292D08] font-medium"
-            >
+            <Link to="/about" className="nav-link text-brand-brown-700 hover:text-[#292D08] font-medium">
               About Us
             </Link>
-            <Link
-              to="/story"
-              className="nav-link text-brand-brown-700 hover:text-[#292D08] font-medium"
-            >
+            <Link to="/story" className="nav-link text-brand-brown-700 hover:text-[#292D08] font-medium">
               Our Story
             </Link>
-            <Link
-              to="/shop"
-              className="nav-link text-brand-brown-700 hover:text-[#292D08] font-medium"
-            >
+            <Link to="/shop" className="nav-link text-brand-brown-700 hover:text-[#292D08] font-medium">
               Shop
             </Link>
-            <Link
-              to="/contact"
-              className="nav-link text-brand-brown-700 hover:text-[#292D08] font-medium"
-            >
+            <Link to="/contact" className="nav-link text-brand-brown-700 hover:text-[#292D08] font-medium">
               Contact
             </Link>
           </nav>
 
           {/* Icons */}
           <div className="flex items-center space-x-4">
-            {/* User/Account icon */}
+
+            {/* Account icon */}
             <div className="relative">
               <button
                 onClick={handleAuthClick}
@@ -124,8 +112,7 @@ export default function Header() {
                   />
                 </svg>
               </button>
-              
-              {/* Show email indicator when logged in */}
+
               {isAuthenticated && user?.email && (
                 <div className="absolute top-full right-0 mt-2 py-1 px-3 bg-white border border-brand-brown-200 rounded-lg shadow-lg hidden md:block whitespace-nowrap text-xs">
                   {user.email}
@@ -133,6 +120,7 @@ export default function Header() {
               )}
             </div>
 
+            {/* Cart */}
             <button
               type="button"
               onClick={openCartDrawer}
@@ -153,6 +141,7 @@ export default function Header() {
                   d="M3 3h2l.4 2M7 13h10l4-8H5.4M7 13L5.4 5M7 13l-2.293 2.293c-.63.63-.184 1.707.707 1.707H17m0 0a2 2 0 100 4 2 2 0 000-4zm-8 2a2 2 0 11-4 0 2 2 0 014 0z"
                 />
               </svg>
+
               {itemCount > 0 && (
                 <span
                   key={itemCount}
@@ -165,9 +154,10 @@ export default function Header() {
 
             {/* Mobile menu button */}
             <button
-              className="md:hidden p-2 hover:bg-brand-brown-100 rounded-full transition-colors "
+              className="md:hidden p-2 hover:bg-brand-brown-100 rounded-full transition-colors"
               onClick={() => setMobileMenuOpen(!mobileMenuOpen)}
               aria-label="Toggle menu"
+              aria-expanded={mobileMenuOpen}
             >
               <svg
                 className="w-6 h-6 text-brand-brown-800"
@@ -206,6 +196,7 @@ export default function Header() {
               >
                 Home
               </Link>
+
               <Link
                 to="/about"
                 className="text-brand-brown-800 hover:text-[#292D08] font-medium transition-colors"
@@ -213,6 +204,7 @@ export default function Header() {
               >
                 About Us
               </Link>
+
               <Link
                 to="/story"
                 className="text-brand-brown-800 hover:text-[#292D08] font-medium transition-colors"
@@ -220,6 +212,7 @@ export default function Header() {
               >
                 Our Story
               </Link>
+
               <Link
                 to="/shop"
                 className="text-brand-brown-800 hover:text-[#292D08] font-medium transition-colors"
@@ -227,6 +220,7 @@ export default function Header() {
               >
                 Shop
               </Link>
+
               <Link
                 to="/contact"
                 className="text-brand-brown-800 hover:text-[#292D08] font-medium transition-colors"
@@ -234,14 +228,15 @@ export default function Header() {
               >
                 Contact
               </Link>
-              
-              {/* Auth actions in mobile menu */}
+
+              {/* Mobile account actions */}
               {isAuthenticated ? (
                 <>
                   <div className="border-t pt-4 mt-2">
                     <p className="text-sm text-gray-600 mb-2">
                       {user?.email}
                     </p>
+
                     <Link
                       to="/account"
                       className="text-brand-brown-800 hover:text-[#292D08] font-medium transition-colors block"
@@ -250,6 +245,7 @@ export default function Header() {
                       My Account
                     </Link>
                   </div>
+
                   <button
                     onClick={() => {
                       handleSignOut()
