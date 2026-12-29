@@ -455,7 +455,7 @@ CREATE POLICY "Users can insert own orders"
 4. **Fill Shipping Form:**
    ```
    Full Name: Test User
-   Phone: 9876543210
+   Phone: 7906874513
    Address Line 1: 123 Test Street, Building A
    City: Mumbai
    State: Maharashtra

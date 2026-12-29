@@ -219,8 +219,8 @@ if (!response.ok) {
                   <div>
                     <h3 className="font-semibold text-brown-dark mb-2">Call Us</h3>
                     <p className="text-sm text-brown-medium">
-                      <a href="tel:+919876543210" className="hover:text-gold transition-colors">
-                        +91 98765 43210
+                      <a href="tel:+917906874513" className="hover:text-gold transition-colors">
+                        +91 7906874513
                       </a>
                     </p>
                     <p className="text-sm text-brown-medium mt-1">

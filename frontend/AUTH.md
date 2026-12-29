@@ -96,7 +96,7 @@ Sends OTP to user's email or phone.
 ```typescript
 await authStore.signInWithOtp('user@example.com', 'email');
 // or
-await authStore.signInWithOtp('+919876543210', 'sms');
+await authStore.signInWithOtp('+917906874513', 'sms');
 ```
 
 **Parameters:**
