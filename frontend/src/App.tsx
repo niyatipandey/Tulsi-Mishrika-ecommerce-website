@@ -1,6 +1,7 @@
 import { useEffect } from 'react'
 import { useAuthStore } from './store/authStore'
 import { useCartStore } from './store/cartStore'
+import IntroVideo from './components/common/IntroVideo'
 
 import AppRoutes from './routes/AppRoutes'
 
@@ -20,6 +21,7 @@ function App() {
   return (
   <>
     <AppRoutes />
+    <IntroVideo />
   </>
 )
 }
