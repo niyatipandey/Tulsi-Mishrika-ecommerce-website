@@ -70,19 +70,28 @@ export default async function handler(req: any, res: any) {
     const quantities = new Map<string, number>();
 
     for (const item of items) {
+      if (!item) {
+        return res.status(400).json({ error: 'Cart item is missing.' });
+      }
+
+      if (typeof item.product_id !== 'string') {
+        return res.status(400).json({ error: 'Product ID is not a string.' });
+      }
+
       if (
-        !item ||
-        typeof item.product_id !== 'string' ||
-        !/^[0-9a-f]{8}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{12}$/i.test(
+        !/^[0-9a-f]{8}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{12}$/i.test(
           item.product_id
-        ) ||
-        !Number.isInteger(item.quantity) ||
-        item.quantity < 1 ||
-        item.quantity > 100
+        )
       ) {
-        return res.status(400).json({
-          error: 'Invalid cart item.',
-        });
+        return res.status(400).json({ error: 'Product ID is not a valid UUID.' });
+      }
+
+      if (!Number.isInteger(item.quantity)) {
+        return res.status(400).json({ error: 'Quantity is not an integer.' });
+      }
+
+      if (item.quantity < 1 || item.quantity > 100) {
+        return res.status(400).json({ error: 'Quantity is outside allowed limits.' });
       }
 
       const newQuantity =
