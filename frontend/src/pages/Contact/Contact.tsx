@@ -199,10 +199,10 @@ if (!response.ok) {
                   <div>
                     <h3 className="font-semibold text-brown-dark mb-2">Visit Us</h3>
                     <p className="text-sm text-brown-medium leading-relaxed">
-                      123 Mishri Lane,<br />
-                      Traditional Market,<br />
-                      Varanasi, Uttar Pradesh<br />
-                      221001, India
+                      Shri Dauji Maharaj  Temple,<br />
+                      Baldev,<br />
+                      Mathura, Uttar Pradesh<br />
+                      281301, India
                     </p>
                   </div>
                 </div>

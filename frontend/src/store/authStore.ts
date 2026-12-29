@@ -1,3 +1,4 @@
+
 import { create } from 'zustand'
 import { persist } from 'zustand/middleware'
 import { supabase } from '../lib/supabase'
@@ -10,19 +11,18 @@ interface AuthState {
   profile: Profile | null
   loading: boolean
   error: string | null
-  
-  // Actions
-  initialize: () => Promise<void>
-  signUpWithPassword: (
-    email: string,
-    password: string
-  ) => Promise<{ error: any }>
 
-  signInWithPassword: (
-    email: string,
-    password: string
-  ) => Promise<{ error: any }>
+  initialize: () => Promise<void>
+  signUpWithPassword: (email: string, password: string) => Promise<{ error: any }>
+  signInWithPassword: (email: string, password: string) => Promise<{ error: any }>
+
+  // Phone OTP
+  sendPhoneOtp: (phone: string) => Promise<{ error: any }>
+  verifyPhoneOtp: (phone: string, token: string) => Promise<{ error: any }>
+
+  // Keep email OTP compatibility
   verifyOtp: (email: string, token: string) => Promise<{ error: any }>
+
   signOut: () => Promise<void>
   clearError: () => void
   fetchProfile: () => Promise<void>
@@ -37,7 +37,7 @@ export const useAuthStore = create<AuthState>()(
       loading: true,
       error: null,
 
-      // Fetch user profile
+      // Fetch customer profile
       fetchProfile: async () => {
         const { user } = get()
         if (!user) return
@@ -47,7 +47,7 @@ export const useAuthStore = create<AuthState>()(
             .from('profiles')
             .select('*')
             .eq('id', user.id)
-            .single()
+            .maybeSingle()
 
           if (error) throw error
 
@@ -57,12 +57,14 @@ export const useAuthStore = create<AuthState>()(
         }
       },
 
-      // Initialize auth state and set up listener
+      // Initialize authentication
       initialize: async () => {
         try {
-          // Get current session
-          const { data: { session }, error } = await supabase.auth.getSession()
-          
+          const {
+            data: { session },
+            error,
+          } = await supabase.auth.getSession()
+
           if (error) throw error
 
           set({
@@ -71,64 +73,67 @@ export const useAuthStore = create<AuthState>()(
             loading: false,
           })
 
-          // Fetch profile if user exists
           if (session?.user) {
             await get().fetchProfile()
           }
 
-          // Listen for auth changes
-          supabase.auth.onAuthStateChange(
-            async (event, session) => {
-              console.log('Auth state changed:', event)
-              
-              set({
-                session,
-                user: session?.user ?? null,
-                loading: false,
-              })
+          supabase.auth.onAuthStateChange(async (event, session) => {
+            set({
+              session,
+              user: session?.user ?? null,
+              loading: false,
+            })
 
-              // Create profile on signup
-              if (event === 'SIGNED_IN' && session?.user) {
-                // Check if profile exists
-                const { data: profile } = await supabase
+            if (event === 'SIGNED_IN' && session?.user) {
+              const { data: profile, error: profileError } = await supabase
+                .from('profiles')
+                .select('id')
+                .eq('id', session.user.id)
+                .maybeSingle()
+
+              if (profileError) {
+                console.error('Profile lookup error:', profileError)
+                return
+              }
+
+              if (!profile) {
+                const { error: insertError } = await supabase
                   .from('profiles')
-                  .select('id')
-                  .eq('id', session.user.id)
-                  .single()
-
-                // Create profile if it doesn't exist
-                if (!profile) {
-                  await supabase.from('profiles').insert({
+                  .insert({
                     id: session.user.id,
-                    name: session.user.email?.split('@')[0] || 'User',
+                    name:
+                      session.user.email?.split('@')[0] ||
+                      'User',
                   })
+
+                if (insertError) {
+                  console.error('Profile creation error:', insertError)
                 }
-
-                // Fetch profile
-                await get().fetchProfile()
               }
 
-              // Clear profile on sign out
-              if (event === 'SIGNED_OUT') {
-                set({ profile: null })
-              }
+              await get().fetchProfile()
             }
-          )
+
+            if (event === 'SIGNED_OUT') {
+              set({ profile: null })
+            }
+          })
         } catch (error: any) {
           console.error('Auth initialization error:', error)
           set({ loading: false, error: error.message })
         }
       },
 
-      // Request OTP via email
-            // Register a new customer
-      signUpWithPassword: async (email: string, password: string) => {
+      // Request phone OTP
+      sendPhoneOtp: async (phone: string) => {
         set({ loading: true, error: null })
 
         try {
-          const { error } = await supabase.auth.signUp({
-            email: email.trim(),
-            password,
+          const { error } = await supabase.auth.signInWithOtp({
+            phone: phone.trim(),
+            options: {
+              shouldCreateUser: true,
+            },
           })
 
           if (error) throw error
@@ -136,19 +141,21 @@ export const useAuthStore = create<AuthState>()(
           set({ loading: false })
           return { error: null }
         } catch (error: any) {
+          console.error('Send phone OTP error:', error)
           set({ loading: false, error: error.message })
           return { error }
         }
       },
 
-      // Log in an existing customer
-      signInWithPassword: async (email: string, password: string) => {
+      // Verify phone OTP
+      verifyPhoneOtp: async (phone: string, token: string) => {
         set({ loading: true, error: null })
 
         try {
-          const { data, error } = await supabase.auth.signInWithPassword({
-            email: email.trim(),
-            password,
+          const { data, error } = await supabase.auth.verifyOtp({
+            phone: phone.trim(),
+            token: token.trim(),
+            type: 'sms',
           })
 
           if (error) throw error
@@ -156,17 +163,20 @@ export const useAuthStore = create<AuthState>()(
           set({
             session: data.session,
             user: data.user,
-            loading: false,
           })
 
+          await get().fetchProfile()
+
+          set({ loading: false })
           return { error: null }
         } catch (error: any) {
+          console.error('Verify phone OTP error:', error)
           set({ loading: false, error: error.message })
           return { error }
         }
       },
 
-      // Verify OTP code
+      // Existing email OTP verification
       verifyOtp: async (email: string, token: string) => {
         set({ loading: true, error: null })
 
@@ -187,10 +197,54 @@ export const useAuthStore = create<AuthState>()(
           await get().fetchProfile()
 
           set({ loading: false })
+          return { error: null }
+        } catch (error: any) {
+          console.error('Verify email OTP error:', error)
+          set({ loading: false, error: error.message })
+          return { error }
+        }
+      },
+
+      // Existing email signup (kept for compatibility)
+      signUpWithPassword: async (email: string, password: string) => {
+        set({ loading: true, error: null })
+
+        try {
+          const { error } = await supabase.auth.signUp({
+            email: email.trim(),
+            password,
+          })
+
+          if (error) throw error
+
+          set({ loading: false })
+          return { error: null }
+        } catch (error: any) {
+          set({ loading: false, error: error.message })
+          return { error }
+        }
+      },
+
+      // Existing email/password login (kept for compatibility)
+      signInWithPassword: async (email: string, password: string) => {
+        set({ loading: true, error: null })
+
+        try {
+          const { data, error } = await supabase.auth.signInWithPassword({
+            email: email.trim(),
+            password,
+          })
+
+          if (error) throw error
+
+          set({
+            session: data.session,
+            user: data.user,
+            loading: false,
+          })
 
           return { error: null }
         } catch (error: any) {
-          console.error('Verify OTP error:', error)
           set({ loading: false, error: error.message })
           return { error }
         }
@@ -216,7 +270,7 @@ export const useAuthStore = create<AuthState>()(
         }
       },
 
-      // Clear error message
+      // Clear errors
       clearError: () => set({ error: null }),
     }),
     {
