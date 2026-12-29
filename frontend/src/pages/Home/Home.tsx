@@ -141,7 +141,7 @@ export default function Home() {
             <div className="order-1 lg:order-2 flex justify-center lg:justify-end overflow-visible">
               <img
                 src={mainImage}
-                alt="Madhu वन Dhagaa Mishri"
+                alt="Madhu वन dhaga Mishri"
                 className="relative w-full max-w-lg lg:max-w-2xl scale-110 object-contain drop-shadow-2xl
                 [mask-image:linear-gradient(to_right,transparent,black_12%,black_85%,transparent)]
                 [-webkit-mask-image:linear-gradient(to_right,transparent,black_12%,black_85%,transparent)]"
@@ -309,7 +309,7 @@ export default function Home() {
 
             <p className="text-cream-light/90 leading-relaxed max-w-lg mb-5">
               Born from tradition, crafted with care, Madhu वन brings you the purity of nature in every
-              crystal. Our Dhagaa Mishri is more than just a sweetener — it&apos;s a symbol of health, heritage and
+              crystal. Our dhaga Mishri is more than just a sweetener — it&apos;s a symbol of health, heritage and
               heartfelt goodness.
             </p>
 

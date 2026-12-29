@@ -241,8 +241,8 @@ VALUES
 (
     'Dhaga Mishri',
     'Dhaga-mishri',
-    'Handcrafted Dhagaa Mishri, made with the goodness of nature and the blessings of Tulsi.',
-    'A rare and traditional form of mishri, crafted in a beautiful cup shape (Dhagaa), known for its pure taste, natural sweetness and numerous health benefits. Made using traditional methods passed down through generations, each piece is carefully crystallized with Tulsi leaves to enhance its medicinal properties. Perfect for religious offerings, traditional ceremonies, or simply enjoying as a healthy sweetener.
+    'Handcrafted dhaga Mishri, made with the goodness of nature and the blessings of Tulsi.',
+    'A rare and traditional form of mishri, crafted in a beautiful cup shape (dhaga), known for its pure taste, natural sweetness and numerous health benefits. Made using traditional methods passed down through generations, each piece is carefully crystallized with Tulsi leaves to enhance its medicinal properties. Perfect for religious offerings, traditional ceremonies, or simply enjoying as a healthy sweetener.
 
 Benefits:
 • 100% Natural with no chemical additives
