@@ -68,7 +68,7 @@ export default function Header() {
           </Link>
 
           {/* Desktop Navigation */}
-          <nav className="h-20 flex items-center border-b-* border-stone-200 space-x-10">
+          <nav className="hidden md:flex h-20 items-center border-b border-stone-200 space-x-10">
             <Link
               to="/"
               className = "nav-link text-brand-brown-700 hover:text-[#292D08] font-medium"
