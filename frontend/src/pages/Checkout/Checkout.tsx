@@ -193,7 +193,7 @@ export default function Checkout() {
         key: createResult.key_id,
         amount: createResult.amount,
         currency: createResult.currency,
-        name: 'Tulsi Mishrika',
+        name: 'Madhuवन',
         description: 'Order payment',
         order_id: createResult.order_id,
 

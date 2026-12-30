@@ -70,7 +70,7 @@ export default async function handler(req: any, res: any) {
     const resend = new Resend(apiKey);
 
     const { data, error } = await resend.emails.send({
-      from: 'Tulsi Mishrika <onboarding@resend.dev>',
+      from: 'Madhuवन <onboarding@resend.dev>',
       to: ['support.madhuvan@gmail.com'],
       replyTo: cleanEmail,
       subject: `Website Contact: ${cleanSubject}`,
