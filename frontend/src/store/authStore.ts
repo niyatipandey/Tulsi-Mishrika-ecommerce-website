@@ -4,6 +4,8 @@ import { persist } from 'zustand/middleware'
 import { supabase } from '../lib/supabase'
 import type { User, Session } from '@supabase/supabase-js'
 import type { Profile } from '../lib/supabase'
+import { resetCartForLogout } from './cartStore'
+
 
 interface AuthState {
   user: User | null
@@ -75,6 +77,8 @@ export const useAuthStore = create<AuthState>()(
 
           if (session?.user) {
             await get().fetchProfile()
+          } else {
+            resetCartForLogout()
           }
 
           supabase.auth.onAuthStateChange(async (event, session) => {
@@ -101,9 +105,7 @@ export const useAuthStore = create<AuthState>()(
                   .from('profiles')
                   .insert({
                     id: session.user.id,
-                    name:
-                      session.user.email?.split('@')[0] ||
-                      'User',
+                    name: session.user.email?.split('@')[0] || 'User',
                   })
 
                 if (insertError) {
@@ -115,7 +117,13 @@ export const useAuthStore = create<AuthState>()(
             }
 
             if (event === 'SIGNED_OUT') {
-              set({ profile: null })
+              set({
+                user: null,
+                session: null,
+                profile: null,
+              })
+
+              resetCartForLogout()
             }
           })
         } catch (error: any) {
@@ -205,8 +213,7 @@ export const useAuthStore = create<AuthState>()(
         }
       },
 
-      // Existing email signup (kept for compatibility)
-      
+      // Email signup
       signUpWithPassword: async (email: string, password: string) => {
         set({ loading: true, error: null })
 
@@ -235,7 +242,7 @@ export const useAuthStore = create<AuthState>()(
         }
       },
 
-      // Existing email/password login (kept for compatibility)
+      // Email/password login
       signInWithPassword: async (email: string, password: string) => {
         set({ loading: true, error: null })
 
@@ -274,6 +281,8 @@ export const useAuthStore = create<AuthState>()(
             profile: null,
             loading: false,
           })
+
+          resetCartForLogout()
         } catch (error: any) {
           console.error('Sign out error:', error)
           set({ loading: false, error: error.message })
