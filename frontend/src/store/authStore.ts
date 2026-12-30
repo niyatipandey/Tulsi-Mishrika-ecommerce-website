@@ -206,18 +206,28 @@ export const useAuthStore = create<AuthState>()(
       },
 
       // Existing email signup (kept for compatibility)
+      
       signUpWithPassword: async (email: string, password: string) => {
         set({ loading: true, error: null })
 
         try {
-          const { error } = await supabase.auth.signUp({
+          const { data, error } = await supabase.auth.signUp({
             email: email.trim(),
             password,
           })
 
           if (error) throw error
 
-          set({ loading: false })
+          set({
+            session: data.session,
+            user: data.user,
+            loading: false,
+          })
+
+          if (data.user && data.session) {
+            await get().fetchProfile()
+          }
+
           return { error: null }
         } catch (error: any) {
           set({ loading: false, error: error.message })
