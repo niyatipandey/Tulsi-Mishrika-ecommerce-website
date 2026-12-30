@@ -24,12 +24,15 @@ export default function Login() {
   const navigate = useNavigate()
   const location = useLocation()
 
+  const redirectPath =
+    (location.state as { from?: { pathname?: string } })?.from?.pathname ||
+    '/account'
+
   useEffect(() => {
     if (user) {
-      const from = (location.state as { from?: { pathname?: string } })?.from?.pathname
-      navigate(from || '/account', { replace: true })
+      navigate(redirectPath, { replace: true })
     }
-  }, [user, navigate, location])
+  }, [user, navigate, redirectPath])
 
   const handleSubmit = async (e: React.FormEvent<HTMLFormElement>) => {
     e.preventDefault()
@@ -52,18 +55,24 @@ export default function Login() {
       const { error } = await signUpWithPassword(cleanEmail, password)
 
       if (!error) {
-        setMessage(
-          'Your account request was submitted. If email confirmation is enabled in Supabase, check your inbox to finish registration.'
-        )
+        const currentUser = useAuthStore.getState().user
+
+        if (currentUser) {
+          navigate(redirectPath, { replace: true })
+        } else {
+          setMessage(
+            'Your account was created. Please log in with your email and password.'
+          )
+          setIsSignUp(false)
+          setPassword('')
+          setConfirmPassword('')
+        }
       }
     } else {
       const { error } = await signInWithPassword(cleanEmail, password)
 
       if (!error) {
-        navigate(
-          (location.state as { from?: { pathname?: string } })?.from?.pathname || '/account',
-          { replace: true }
-        )
+        navigate(redirectPath, { replace: true })
       }
     }
   }
@@ -87,7 +96,7 @@ export default function Login() {
 
             <p className="mb-8 text-center text-gray-600">
               {isSignUp
-                ? 'Create an account to track your Madhu वन orders.'
+                ? 'Create an account to track your MADHU वन orders.'
                 : 'Log in to view your account and orders.'}
             </p>
 
@@ -127,13 +136,19 @@ export default function Login() {
               )}
 
               {error && (
-                <p role="alert" className="rounded-lg border border-red-200 bg-red-50 p-3 text-sm text-red-700">
+                <p
+                  role="alert"
+                  className="rounded-lg border border-red-200 bg-red-50 p-3 text-sm text-red-700"
+                >
                   {error}
                 </p>
               )}
 
               {message && (
-                <p role="status" className="rounded-lg border border-blue-200 bg-blue-50 p-3 text-sm text-blue-800">
+                <p
+                  role="status"
+                  className="rounded-lg border border-blue-200 bg-blue-50 p-3 text-sm text-blue-800"
+                >
                   {message}
                 </p>
               )}
@@ -148,7 +163,9 @@ export default function Login() {
             </form>
 
             <p className="mt-6 text-center text-sm text-gray-600">
-              {isSignUp ? 'Already have an account?' : "Don't have an account?"}{' '}
+              {isSignUp
+                ? 'Already have an account?'
+                : "Don't have an account?"}{' '}
               <button
                 type="button"
                 onClick={switchMode}
