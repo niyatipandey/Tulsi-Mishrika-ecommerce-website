@@ -90,8 +90,7 @@ export function ProductCard({ product }: ProductCardProps) {
           onClick={handleShare}
           aria-label={`Share ${product.name}`}
           title="Share product"
-          className="absolute top-3 right-3 z-10 flex h-10 w-10 items-center justify-center rounded-full bg-white/95 text-[#292D08] shadow-md transition hover:bg-brand-gold-500 hover:text-white"
-        >
+          className="absolute top-3 right-3 z-10 flex h-10 w-10 items-center justify-center rounded-full bg-white/95 text-[#292D08] shadow-md transition hover:bg-brand-gold-500 hover:text-white cursor-pointer"        >
           <svg
             className="h-5 w-5"
             fill="none"
