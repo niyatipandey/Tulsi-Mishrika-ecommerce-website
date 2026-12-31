@@ -175,7 +175,7 @@ export default function Footer() {
             {/* Social Media Icons */}
             <div className="mt-6 flex space-x-4">
               <a
-                href="https://instagram.com"
+                href="https://www.instagram.com/madhuvan.naturals?lqvp=MXNxcGJtaWFjYWlhMg=="
                 target="_blank"
                 rel="noopener noreferrer"
                 className="text-gray-400 hover:text-white transition-colors"
